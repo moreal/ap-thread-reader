@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { readThread, type ReadThreadResult } from "@/application/ReadThread";
 import { ActivityPubPostRepository } from "@/infra/ActivityPubPostRepository";
+import { sanitizeThread } from "@/presentation/web/sanitizer/sanitizeThread";
 
 export type { ReadThreadResult };
 
@@ -11,7 +12,9 @@ interface FetchThreadInput {
 
 export const fetchThreadData = createServerFn({ method: "GET" })
   .inputValidator((input: FetchThreadInput) => input)
-  .handler(({ data }): Promise<ReadThreadResult> => {
+  .handler(async ({ data }): Promise<ReadThreadResult> => {
     const repository = new ActivityPubPostRepository();
-    return readThread(data.url, repository, data.language);
+    const result = await readThread(data.url, repository, data.language);
+
+    return { ...result, thread: result.thread && sanitizeThread(result.thread) };
   });

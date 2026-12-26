@@ -36,6 +36,7 @@
     "dompurify": "^3.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sanitize-html": "^2.19.0",
     "undici": "^7.19.1"
   },
   "devDependencies": {
@@ -49,6 +50,7 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/sanitize-html": "^2.16.2",
     "@vitejs/plugin-react": "^4.3.0",
     "babel-plugin-macros": "^3.1.0",
     "eslint": "^9.17.0",
