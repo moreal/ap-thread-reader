@@ -1,12 +1,14 @@
-import { createFileRoute, useNavigate, type HistoryState } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { Trans } from "@lingui/react";
-import { t } from "@lingui/macro";
+import { createFileRoute, useNavigate, type HistoryState } from "@tanstack/solid-router";
+import { createSignal, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { LocaleSwitcher } from "@/presentation/web/components/LocaleSwitcher";
+import { useI18n } from "@/presentation/web/context/I18nContext";
 
 interface NavigationState extends HistoryState {
   fromIndex?: boolean;
 }
+
+type UrlError = "empty" | "invalid";
 
 function isValidUrl(url: string): boolean {
   try {
@@ -23,104 +25,84 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const navigate = useNavigate();
-  const [url, setUrl] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const i18n = useI18n();
+  const [url, setUrl] = createSignal("");
+  const [error, setError] = createSignal<UrlError | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const errorMessage = () =>
+    error() === "empty"
+      ? i18n._("Please enter a URL")
+      : i18n._("Please enter a valid HTTP or HTTPS URL");
+
+  const handleSubmit: JSX.EventHandler<HTMLFormElement, SubmitEvent> = (e) => {
     e.preventDefault();
     setError(null);
 
-    if (!url.trim()) {
-      setError(t`Please enter a URL`);
+    if (!url().trim()) {
+      setError("empty");
       return;
     }
 
-    if (!isValidUrl(url)) {
-      setError(t`Please enter a valid HTTP or HTTPS URL`);
+    if (!isValidUrl(url())) {
+      setError("invalid");
       return;
     }
 
     navigate({
       to: "/read",
-      search: { url },
+      search: { url: url() },
       state: { fromIndex: true } as NavigationState,
     });
   };
 
   return (
-    <div className="container">
-      <header className="header">
-        <h1>
-          <Trans id="Thread Reader" message="Thread Reader" />
-        </h1>
-        <p className="subtitle">
-          <Trans
-            id="Read Fediverse threads as a single article"
-            message="Read Fediverse threads as a single article"
-          />
-        </p>
+    <div class="container">
+      <header class="header">
+        <h1>{i18n._("Thread Reader")}</h1>
+        <p class="subtitle">{i18n._("Read Fediverse threads as a single article")}</p>
         <LocaleSwitcher />
       </header>
 
-      <main id="main-content" className="home-content">
-        <form onSubmit={handleSubmit} className="url-form">
-          <div className="input-group">
+      <main id="main-content" class="home-content">
+        <form onSubmit={handleSubmit} class="url-form">
+          <div class="input-group">
             <input
               type="url"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder={t`Enter a Mastodon or Fediverse post URL`}
-              className={`url-input${error ? " url-input--error" : ""}`}
+              value={url()}
+              onInput={(e) => setUrl(e.currentTarget.value)}
+              placeholder={i18n._("Enter a Mastodon or Fediverse post URL")}
+              class={["url-input", { "url-input--error": error() !== null }]}
               aria-label="Post URL"
-              aria-invalid={error ? "true" : undefined}
-              aria-describedby={error ? "url-error" : undefined}
+              aria-invalid={error() ? "true" : undefined}
+              aria-describedby={error() ? "url-error" : undefined}
             />
-            <button type="submit" className="submit-button">
-              <Trans id="Read Thread" message="Read Thread" />
+            <button type="submit" class="submit-button">
+              {i18n._("Read Thread")}
             </button>
           </div>
           <div aria-live="polite">
-            {error && (
-              <p className="error-message" role="alert" id="url-error">
-                {error}
+            <Show when={error()}>
+              <p class="error-message" role="alert" id="url-error">
+                {errorMessage()}
               </p>
-            )}
+            </Show>
           </div>
         </form>
 
-        <section className="instructions">
-          <h2>
-            <Trans id="How to use" message="How to use" />
-          </h2>
+        <section class="instructions">
+          <h2>{i18n._("How to use")}</h2>
           <ol>
-            <li>
-              <Trans
-                id="Find a thread on Mastodon or any Fediverse platform"
-                message="Find a thread on Mastodon or any Fediverse platform"
-              />
-            </li>
-            <li>
-              <Trans
-                id="Copy the URL of the first post in the thread"
-                message="Copy the URL of the first post in the thread"
-              />
-            </li>
-            <li>
-              <Trans
-                id='Paste it above and click "Read Thread"'
-                message='Paste it above and click "Read Thread"'
-              />
-            </li>
+            <li>{i18n._("Find a thread on Mastodon or any Fediverse platform")}</li>
+            <li>{i18n._("Copy the URL of the first post in the thread")}</li>
+            <li>{i18n._('Paste it above and click "Read Thread"')}</li>
           </ol>
 
-          <h2>
-            <Trans id="For external apps" message="For external apps" />
-          </h2>
-          <p className="instructions-note">
-            <Trans
-              id="Add &ssr=true to get fully rendered HTML"
-              message="Add &ssr=true to the URL to get fully rendered HTML (e.g., for translation apps)."
-            />
+          <h2>{i18n._("For external apps")}</h2>
+          <p class="instructions-note">
+            {i18n._("Add &ssr=true to get fully rendered HTML", undefined, {
+              message:
+                "Add &ssr=true to the URL to get fully rendered HTML (e.g., for translation apps).",
+            })}
           </p>
         </section>
       </main>

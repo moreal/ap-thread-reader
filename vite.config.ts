@@ -1,10 +1,27 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
+import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
+import viteSolid from "@solidjs/vite-plugin";
 import { lingui } from "@lingui/vite-plugin";
 import { resolve } from "path";
 import { nitro } from "nitro/vite";
+
+/**
+ * TanStack Start replaces this Solid Router module with the client asset manifest, but only
+ * recognizes it under `solid-router/dist`. Yarn's pnpm linker stores packages under other names.
+ */
+function solidRouterAssetManifest(): Plugin {
+  return {
+    name: "solid-router-asset-manifest",
+    enforce: "pre",
+    applyToEnvironment: (environment) => environment.name === "ssr",
+    resolveId(source, importer) {
+      return /\/clientAssetsManifest(\.js)?$/.test(source) && importer?.includes("solid-router")
+        ? "/solid-router/dist/source/ssr/clientAssetsManifest.js"
+        : undefined;
+    },
+  };
+}
 
 export default defineConfig({
   server: {
@@ -15,12 +32,9 @@ export default defineConfig({
     tsConfigPaths({
       projects: ["./tsconfig.json"],
     }),
+    solidRouterAssetManifest(),
     tanstackStart(),
-    viteReact({
-      babel: {
-        plugins: ["@lingui/babel-plugin-lingui-macro"],
-      },
-    }),
+    viteSolid({ ssr: true }),
     lingui(),
     nitro(),
   ],

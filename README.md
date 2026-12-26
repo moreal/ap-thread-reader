@@ -20,10 +20,10 @@ Many Fediverse platforms impose character limits per post, leading users to writ
 | Language           | TypeScript                    |
 | Runtime            | Node.js 24                    |
 | ActivityPub Client | [Fedify](https://fedify.dev/) |
-| Frontend           | React 19                      |
+| Frontend           | SolidJS 2                     |
 | Meta Framework     | TanStack Start                |
-| Bundler            | Vite 7 (with Rolldown)        |
-| Testing            | Vitest                        |
+| Bundler            | Vite 8 (with Rolldown)        |
+| Testing            | Vitest, Playwright (visual)   |
 | Package Manager    | Yarn 4                        |
 | i18n               | Lingui                        |
 | Deployment         | Fly.io                        |
@@ -55,6 +55,15 @@ Open `http://localhost:3000` in your browser.
 yarn build
 ```
 
+### Visual regression tests
+
+```bash
+yarn test:visual          # Build the app and compare it with the baselines
+yarn test:visual:update   # Update the baselines after an intended design change
+```
+
+Baselines depend on the fonts of the machine that took them, so take your own on the main branch before you compare a change. The first run needs a browser: `yarn playwright install chromium`.
+
 ### CLI
 
 ```bash
@@ -74,7 +83,7 @@ src/
 ├── application/     # Use cases (ReadThread)
 ├── infra/           # ActivityPub-based PostRepository implementation
 ├── presentation/
-│   ├── web/         # React components, context, hooks
+│   ├── web/         # Solid components, context, hooks
 │   └── cli/         # CLI entry point
 ├── routes/          # TanStack Router file-based routing
 ├── i18n/            # Locale setup and translation catalogs

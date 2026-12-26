@@ -1,11 +1,11 @@
-import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Trans } from "@lingui/react";
-import { useEffect, useState } from "react";
+import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/solid-router";
+import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { ThreadView } from "@/presentation/web/components/ThreadView";
 import { LocaleSwitcher } from "@/presentation/web/components/LocaleSwitcher";
 import { ContentLanguageSwitcher } from "@/presentation/web/components/ContentLanguageSwitcher";
 import { fetchThreadData } from "@/lib/api.functions";
 import type { ReadThreadResult } from "@/application/ReadThread";
+import { useI18n } from "@/presentation/web/context/I18nContext";
 
 interface ReadSearchParams {
   url: string;
@@ -20,6 +20,12 @@ interface LoaderResult extends ReadThreadResult {
   language?: string;
   availableContentLanguages: string[];
 }
+
+const EMPTY_RESULT: ReadThreadResult = {
+  thread: null,
+  error: null,
+  availableContentLanguages: [],
+};
 
 export const Route = createFileRoute("/read")({
   validateSearch: (search: Record<string, unknown>): ReadSearchParams => ({
@@ -78,30 +84,27 @@ export const Route = createFileRoute("/read")({
 });
 
 function LoadingPage() {
+  const i18n = useI18n();
   const location = useLocation();
-  const fromIndex = (location.state as { fromIndex?: boolean })?.fromIndex;
+  const fromIndex = () => (location().state as { fromIndex?: boolean })?.fromIndex;
 
   return (
-    <div className="container">
-      <header className="header header--compact">
-        {fromIndex && (
-          <Link to="/" className="back-link">
-            <Trans id="← Back" message="← Back" />
+    <div class="container">
+      <header class="header header--compact">
+        <Show when={fromIndex()}>
+          <Link to="/" class="back-link">
+            {i18n._("← Back")}
           </Link>
-        )}
-        <Link to="/" className="header__title-link">
-          <h1 className="header__title">
-            <Trans id="Thread Reader" message="Thread Reader" />
-          </h1>
+        </Show>
+        <Link to="/" class="header__title-link">
+          <h1 class="header__title">{i18n._("Thread Reader")}</h1>
         </Link>
         <LocaleSwitcher />
       </header>
-      <main id="main-content" className="thread-content">
-        <div className="thread-loading" role="status" aria-live="polite">
-          <div className="loading-spinner" aria-hidden="true" />
-          <p>
-            <Trans id="Loading thread..." message="Loading thread..." />
-          </p>
+      <main id="main-content" class="thread-content">
+        <div class="thread-loading" role="status" aria-live="polite">
+          <div class="loading-spinner" aria-hidden="true" />
+          <p>{i18n._("Loading thread...")}</p>
         </div>
       </main>
     </div>
@@ -109,112 +112,116 @@ function LoadingPage() {
 }
 
 function ReadPage() {
+  const i18n = useI18n();
   const loaderData = Route.useLoaderData();
   const location = useLocation();
   const navigate = useNavigate();
-  const fromIndex = (location.state as { fromIndex?: boolean })?.fromIndex;
-  const [data, setData] = useState<ReadThreadResult>({
-    thread: loaderData.thread,
-    error: loaderData.error,
-    availableContentLanguages: loaderData.availableContentLanguages ?? [],
-  });
-  const [loading, setLoading] = useState(loaderData.pending ?? false);
+  const fromIndex = () => (location().state as { fromIndex?: boolean })?.fromIndex;
+  const [fetchedResult, setFetchedResult] = createSignal<ReadThreadResult | null>(null);
 
-  useEffect(() => {
-    if (loaderData.pending && loaderData.url) {
-      setLoading(true);
-      fetchThreadData({ data: { url: loaderData.url, language: loaderData.language } })
-        .then(setData)
-        .finally(() => setLoading(false));
+  const result = () => (loaderData().pending ? fetchedResult() : loaderData());
+
+  const pendingRequest = createMemo(
+    () => {
+      const { pending, url, language } = loaderData();
+      return pending ? { url, language } : null;
+    },
+    { equals: (a, b) => a?.url === b?.url && a?.language === b?.language },
+  );
+
+  createEffect(pendingRequest, (request) => {
+    if (!request) {
+      return;
     }
-  }, [loaderData.pending, loaderData.url, loaderData.language]);
 
-  // Sync with loader data when it changes (e.g., ssr=true case)
-  useEffect(() => {
-    if (!loaderData.pending) {
-      setData({
-        thread: loaderData.thread,
-        error: loaderData.error,
-        availableContentLanguages: loaderData.availableContentLanguages ?? [],
+    let isCurrent = true;
+    setFetchedResult(null);
+    void fetchThreadData({ data: request })
+      .catch((error: unknown) => {
+        console.error(error);
+        return EMPTY_RESULT;
+      })
+      .then((fetched) => {
+        if (isCurrent) {
+          setFetchedResult(fetched);
+        }
       });
-      setLoading(false);
-    }
-  }, [
-    loaderData.pending,
-    loaderData.thread,
-    loaderData.error,
-    loaderData.availableContentLanguages,
-  ]);
+
+    return () => {
+      isCurrent = false;
+    };
+  });
 
   // Update document.title dynamically for CSR mode
-  useEffect(() => {
-    if (data.thread && data.thread.length > 0) {
-      const authorName = data.thread[0].author?.name;
-      if (authorName) {
-        document.title = `${authorName}'s thread - Thread Reader`;
+  createEffect(
+    () => result()?.thread?.[0]?.author?.name,
+    (authorName) => {
+      if (!authorName) {
+        return;
       }
-    }
-    return () => {
-      document.title = "Thread Reader";
-    };
-  }, [data.thread]);
+
+      document.title = `${authorName}'s thread - Thread Reader`;
+
+      return () => {
+        document.title = "Thread Reader";
+      };
+    },
+  );
 
   const handleContentLanguageChange = (lang: string) => {
     navigate({
       to: "/read",
-      search: { url: loaderData.url, ssr: undefined, language: lang },
+      search: { url: loaderData().url, ssr: undefined, language: lang },
       replace: true,
     });
   };
 
-  if (loading) {
-    return <LoadingPage />;
-  }
-
-  const { thread, error } = data;
-
   return (
-    <div className="container">
-      <header className="header header--compact">
-        {fromIndex && (
-          <Link to="/" className="back-link">
-            <Trans id="← Back" message="← Back" />
-          </Link>
-        )}
-        <Link to="/" className="header__title-link">
-          <h1 className="header__title">
-            <Trans id="Thread Reader" message="Thread Reader" />
-          </h1>
-        </Link>
-        <LocaleSwitcher />
-      </header>
-
-      <ContentLanguageSwitcher
-        availableLanguages={data.availableContentLanguages}
-        currentLanguage={loaderData.language}
-        onLanguageChange={handleContentLanguageChange}
-      />
-
-      <main id="main-content" className="thread-content">
-        {error && (
-          <div className="error-container">
-            <p className="error-message">{error}</p>
-            <Link to="/" className="retry-link">
-              <Trans id="Try another URL" message="Try another URL" />
+    <Show when={result()} fallback={<LoadingPage />}>
+      {(data) => (
+        <div class="container">
+          <header class="header header--compact">
+            <Show when={fromIndex()}>
+              <Link to="/" class="back-link">
+                {i18n._("← Back")}
+              </Link>
+            </Show>
+            <Link to="/" class="header__title-link">
+              <h1 class="header__title">{i18n._("Thread Reader")}</h1>
             </Link>
-          </div>
-        )}
+            <LocaleSwitcher />
+          </header>
 
-        {thread && thread.length > 0 && <ThreadView thread={thread} />}
+          <ContentLanguageSwitcher
+            availableLanguages={data().availableContentLanguages}
+            currentLanguage={loaderData().language}
+            onLanguageChange={handleContentLanguageChange}
+          />
 
-        {thread && thread.length === 0 && !error && (
-          <div className="thread-empty">
-            <p>
-              <Trans id="No posts found in thread" message="No posts found in thread" />
-            </p>
-          </div>
-        )}
-      </main>
-    </div>
+          <main id="main-content" class="thread-content">
+            <Show when={data().error}>
+              {(error) => (
+                <div class="error-container">
+                  <p class="error-message">{error()}</p>
+                  <Link to="/" class="retry-link">
+                    {i18n._("Try another URL")}
+                  </Link>
+                </div>
+              )}
+            </Show>
+
+            <Show when={data().thread?.length ? data().thread : null}>
+              {(thread) => <ThreadView thread={thread()} />}
+            </Show>
+
+            <Show when={data().thread?.length === 0 && !data().error}>
+              <div class="thread-empty">
+                <p>{i18n._("No posts found in thread")}</p>
+              </div>
+            </Show>
+          </main>
+        </div>
+      )}
+    </Show>
   );
 }

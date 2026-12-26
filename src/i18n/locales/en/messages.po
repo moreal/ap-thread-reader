@@ -14,6 +14,94 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/routes/index.tsx:34
+msgid "Please enter a URL"
+msgstr "Please enter a URL"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:35
+msgid "Please enter a valid HTTP or HTTPS URL"
+msgstr "Please enter a valid HTTP or HTTPS URL"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:61
+#: src/routes/read.tsx:100
+#: src/routes/read.tsx:190
+msgid "Thread Reader"
+msgstr "Thread Reader"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:62
+msgid "Read Fediverse threads as a single article"
+msgstr "Read Fediverse threads as a single article"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:73
+msgid "Enter a Mastodon or Fediverse post URL"
+msgstr "Enter a Mastodon or Fediverse post URL"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:80
+msgid "Read Thread"
+msgstr "Read Thread"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:93
+msgid "How to use"
+msgstr "How to use"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:95
+msgid "Find a thread on Mastodon or any Fediverse platform"
+msgstr "Find a thread on Mastodon or any Fediverse platform"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:96
+msgid "Copy the URL of the first post in the thread"
+msgstr "Copy the URL of the first post in the thread"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:97
+msgid "Paste it above and click \"Read Thread\""
+msgstr "Paste it above and click \"Read Thread\""
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:100
+msgid "For external apps"
+msgstr "For external apps"
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:96
+#: src/routes/read.tsx:186
+msgid "← Back"
+msgstr "← Back"
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:107
+msgid "Loading thread..."
+msgstr "Loading thread..."
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:207
+msgid "Try another URL"
+msgstr "Try another URL"
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:219
+msgid "No posts found in thread"
+msgstr "No posts found in thread"
+
+#. js-lingui-explicit-id
+#: src/presentation/web/components/ThreadView.tsx:70
+msgid "Fallback"
+msgstr "Fallback"
+
+#. js-lingui-explicit-id
+#: src/presentation/web/components/ContentLanguageSwitcher.tsx:20
+msgid "Content Language"
+msgstr "Content Language"
+
+#. js-lingui-explicit-id
 #: src/components/ThreadView.tsx:53
 #~ msgid "Original"
 #~ msgstr "Original"
@@ -28,89 +116,6 @@ msgstr ""
 #~ msgstr "{0} posts in this thread"
 
 #. js-lingui-explicit-id
-#: src/routes/read.tsx:52
-#: src/routes/read.tsx:112
-msgid "← Back"
-msgstr "← Back"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:120
+#: src/routes/index.tsx:102
 msgid "Add &ssr=true to get fully rendered HTML"
 msgstr "Add &ssr=true to the URL to get fully rendered HTML (e.g., for translation apps)."
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:103
-msgid "Copy the URL of the first post in the thread"
-msgstr "Copy the URL of the first post in the thread"
-
-#: src/routes/index.tsx:72
-msgid "Enter a Mastodon or Fediverse post URL"
-msgstr "Enter a Mastodon or Fediverse post URL"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:97
-msgid "Find a thread on Mastodon or any Fediverse platform"
-msgstr "Find a thread on Mastodon or any Fediverse platform"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:117
-msgid "For external apps"
-msgstr "For external apps"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:93
-msgid "How to use"
-msgstr "How to use"
-
-#. js-lingui-explicit-id
-#: src/routes/read.tsx:66
-msgid "Loading thread..."
-msgstr "Loading thread..."
-
-#. js-lingui-explicit-id
-#: src/routes/read.tsx:138
-msgid "No posts found in thread"
-msgstr "No posts found in thread"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:109
-msgid "Paste it above and click \"Read Thread\""
-msgstr "Paste it above and click \"Read Thread\""
-
-#: src/routes/index.tsx:34
-msgid "Please enter a URL"
-msgstr "Please enter a URL"
-
-#: src/routes/index.tsx:39
-msgid "Please enter a valid HTTP or HTTPS URL"
-msgstr "Please enter a valid HTTP or HTTPS URL"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:57
-msgid "Read Fediverse threads as a single article"
-msgstr "Read Fediverse threads as a single article"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:79
-msgid "Read Thread"
-msgstr "Read Thread"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:54
-#: src/routes/read.tsx:57
-#: src/routes/read.tsx:117
-msgid "Thread Reader"
-msgstr "Thread Reader"
-
-#. js-lingui-explicit-id
-#: src/routes/read.tsx:128
-msgid "Try another URL"
-msgstr "Try another URL"
-
-#. js-lingui-explicit-id
-msgid "Content Language"
-msgstr "Content Language"
-
-#. js-lingui-explicit-id
-msgid "Fallback"
-msgstr "Fallback"

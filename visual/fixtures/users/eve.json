@@ -1,0 +1,10 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "type": "Person",
+  "id": "http://localhost:4321/users/eve",
+  "preferredUsername": "eve",
+  "name": "Eve",
+  "url": "javascript:alert(1)",
+  "inbox": "http://localhost:4321/users/eve/inbox",
+  "outbox": "http://localhost:4321/users/eve/outbox"
+}

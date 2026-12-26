@@ -1,0 +1,19 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "type": "Note",
+  "id": "http://localhost:4321/users/bob/posts/2",
+  "attributedTo": "http://localhost:4321/users/bob",
+  "published": "2024-02-03T18:02:00Z",
+  "inReplyTo": "http://localhost:4321/users/bob/posts/1",
+  "replies": {
+    "type": "Collection",
+    "id": "http://localhost:4321/users/bob/posts/2#replies",
+    "first": {
+      "type": "CollectionPage",
+      "items": []
+    }
+  },
+  "contentMap": {
+    "en": "<p>Only written in English.</p>"
+  }
+}

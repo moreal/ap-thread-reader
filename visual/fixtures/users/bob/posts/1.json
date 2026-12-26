@@ -1,0 +1,21 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "type": "Note",
+  "id": "http://localhost:4321/users/bob/posts/1",
+  "attributedTo": "http://localhost:4321/users/bob",
+  "published": "2024-02-03T18:01:00Z",
+  "inReplyTo": null,
+  "replies": {
+    "type": "Collection",
+    "id": "http://localhost:4321/users/bob/posts/1#replies",
+    "first": {
+      "type": "CollectionPage",
+      "items": ["http://localhost:4321/users/bob/posts/2"]
+    }
+  },
+  "content": "<h2>Rich content</h2><p>A paragraph with <strong>bold</strong>, <em>emphasis</em>, <code>inline code</code> and <a href=\"https://example.com/\">a link</a>.</p><blockquote><p>A quoted line.</p></blockquote><pre><code>const answer = 42;\nconsole.log(\"a rather long line that has to scroll sideways on narrow screens\", answer);</code></pre><ul><li>First</li><li>Second</li></ul><script>window.fixtureScriptRan = true;</script><img src=\"missing.png\" onerror=\"window.fixtureHandlerRan = true\" alt=\"removed image\">",
+  "contentMap": {
+    "en": "<h2>Rich content</h2><p>A paragraph with <strong>bold</strong>, <em>emphasis</em>, <code>inline code</code> and <a href=\"https://example.com/\">a link</a>.</p><blockquote><p>A quoted line.</p></blockquote><pre><code>const answer = 42;\nconsole.log(\"a rather long line that has to scroll sideways on narrow screens\", answer);</code></pre><ul><li>First</li><li>Second</li></ul><script>window.fixtureScriptRan = true;</script><img src=\"missing.png\" onerror=\"window.fixtureHandlerRan = true\" alt=\"removed image\">",
+    "ko": "<p>한국어로도 쓴 첫 번째 글입니다.</p>"
+  }
+}

@@ -1,5 +1,6 @@
-import { useLingui } from "@lingui/react";
+import { For } from "solid-js";
 import { activateLocale, SUPPORTED_LOCALES, type SupportedLocale } from "@/i18n";
+import { useI18n } from "@/presentation/web/context/I18nContext";
 
 const LOCALE_LABELS: Record<SupportedLocale, string> = {
   en: "English",
@@ -11,31 +12,23 @@ const LOCALE_LABELS: Record<SupportedLocale, string> = {
  * 언어 변경 드롭다운 컴포넌트
  */
 export function LocaleSwitcher() {
-  const { i18n } = useLingui();
-  const currentLocale = (i18n.locale || "en") as SupportedLocale;
-
-  const handleChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newLocale = e.target.value as SupportedLocale;
-    await activateLocale(newLocale);
-  };
+  const i18n = useI18n();
 
   return (
-    <div className="locale-switcher">
-      <span className="locale-switcher-label">UI</span>
-      <label htmlFor="locale-select" className="sr-only">
+    <div class="locale-switcher">
+      <span class="locale-switcher-label">UI</span>
+      <label for="locale-select" class="sr-only">
         Language
       </label>
       <select
         id="locale-select"
-        value={currentLocale}
-        onChange={handleChange}
-        className="locale-select"
+        value={i18n.locale}
+        onChange={(e) => void activateLocale(e.currentTarget.value as SupportedLocale)}
+        class="locale-select"
       >
-        {SUPPORTED_LOCALES.map((locale) => (
-          <option key={locale} value={locale}>
-            {LOCALE_LABELS[locale]}
-          </option>
-        ))}
+        <For each={SUPPORTED_LOCALES}>
+          {(locale) => <option value={locale}>{LOCALE_LABELS[locale]}</option>}
+        </For>
       </select>
     </div>
   );

@@ -20,21 +20,21 @@ ActivityPub 프로토콜을 활용하여 Mastodon 등의 Fediverse 플랫폼에�
 
 ## 기술 스택
 
-| 구분                   | 기술                                     |
-| ---------------------- | ---------------------------------------- |
-| 언어                   | TypeScript                               |
-| 런타임                 | Node.js                                  |
-| ActivityPub 클라이언트 | Fedify (`@fedify/fedify`)                |
-| 프론트엔드             | React                                    |
-| 메타프레임워크         | TanStack Start                           |
-| 번들러                 | Vite (with Rolldown)                     |
-| 테스트                 | Vitest                                   |
-| 패키지 매니저          | Yarn (nodeLinker: pnpm)                  |
-| 포매팅                 | oxfmt                                    |
-| 린팅                   | ESLint + oxlint (병행)                   |
-| HTML Sanitizer         | DOMPurify (Context로 주입)               |
-| 다국어(i18n)           | Lingui (`@lingui/core`, `@lingui/react`) |
-| 로깅                   | LogTape (`@logtape/logtape`)             |
+| 구분                   | 기술                         |
+| ---------------------- | ---------------------------- |
+| 언어                   | TypeScript                   |
+| 런타임                 | Node.js                      |
+| ActivityPub 클라이언트 | Fedify (`@fedify/fedify`)    |
+| 프론트엔드             | SolidJS 2                    |
+| 메타프레임워크         | TanStack Start               |
+| 번들러                 | Vite (with Rolldown)         |
+| 테스트                 | Vitest                       |
+| 패키지 매니저          | Yarn (nodeLinker: pnpm)      |
+| 포매팅                 | oxfmt                        |
+| 린팅                   | ESLint + oxlint (병행)       |
+| HTML Sanitizer         | DOMPurify (Context로 주입)   |
+| 다국어(i18n)           | Lingui (`@lingui/core`)      |
+| 로깅                   | LogTape (`@logtape/logtape`) |
 
 ---
 
@@ -117,7 +117,7 @@ thread-reader/
 │   ├── infra/                     # 인프라/외부 의존성
 │   │   ├── activitypub.ts         # Fedify 기반 AP 클라이언트
 │   │   └── activitypub.test.ts    # AP 클라이언트 테스트 (통합)
-│   ├── context/                   # React Context & Providers
+│   ├── context/                   # Solid Context & Providers
 │   │   ├── SanitizerContext.tsx   # Sanitizer 주입용 Context
 │   │   └── AppProviders.tsx       # 앱 전체 Provider 조합
 │   ├── logging/                   # 로깅 설정
@@ -138,7 +138,7 @@ thread-reader/
 │   │   ├── __root.tsx             # 루트 레이아웃
 │   │   ├── index.tsx              # 홈페이지
 │   │   └── read.tsx               # 스레드 읽기 페이지
-│   ├── components/                # React 컴포넌트
+│   ├── components/                # Solid 컴포넌트
 │   │   ├── ThreadView.tsx         # 스레드 뷰어
 │   │   ├── PostContent.tsx        # 개별 포스트 렌더링
 │   │   └── LocaleSwitcher.tsx     # 언어 전환 컴포넌트

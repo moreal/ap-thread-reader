@@ -1,0 +1,9 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "type": "Person",
+  "id": "http://localhost:4321/users/bob",
+  "preferredUsername": "bob",
+  "name": "Bob",
+  "inbox": "http://localhost:4321/users/bob/inbox",
+  "outbox": "http://localhost:4321/users/bob/outbox"
+}

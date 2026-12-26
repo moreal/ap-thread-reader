@@ -1,25 +1,23 @@
-import type { ReactNode } from "react";
+import type { ParentProps } from "solid-js";
 import type { SerializablePost } from "@/application/dto";
 import { useSanitizer } from "@/presentation/web/hooks/useSanitizer";
 
-export interface PostContentProps {
+export type PostContentProps = ParentProps<{
   post: SerializablePost;
   index: number;
-  children?: ReactNode;
-}
+}>;
 
 /**
  * 개별 포스트를 렌더링합니다.
  * HTML 콘텐츠는 sanitizer를 통해 정화됩니다.
  */
-export function PostContent({ post, index, children }: PostContentProps) {
+export function PostContent(props: PostContentProps) {
   const sanitize = useSanitizer();
-  const sanitizedContent = sanitize(post.content);
 
   return (
-    <section className="post" data-post-id={post.id} aria-label={`Post ${index + 1}`}>
-      {children}
-      <div className="post-content" dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
+    <section class="post" data-post-id={props.post.id} aria-label={`Post ${props.index + 1}`}>
+      {props.children}
+      <div class="post-content" innerHTML={sanitize(props.post.content)} />
     </section>
   );
 }

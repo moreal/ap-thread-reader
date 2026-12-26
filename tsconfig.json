@@ -15,13 +15,14 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "jsx": "react-jsx",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "types": ["node", "vitest/globals"],
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*", "scripts/**/*", "*.config.ts", "*.config.js"],
+  "include": ["src/**/*", "scripts/**/*", "visual/**/*", "*.config.ts", "*.config.js"],
   "exclude": ["node_modules", "dist", ".vinxi"]
 }
