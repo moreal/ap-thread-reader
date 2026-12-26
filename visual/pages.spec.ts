@@ -44,12 +44,14 @@ test("브라우저에서 읽은 스레드를 제목에 보여준다", async ({ p
   await expect(page).toHaveTitle("Alice's thread - Thread Reader");
 });
 
-test("허용하지 않은 HTML을 본문에서 지운다", async ({ page }) => {
-  await openPage(page, createReadPath(BOB_THREAD));
+for (const ssr of [false, true]) {
+  test(`허용하지 않은 HTML을 본문에서 지운다 (ssr=${ssr})`, async ({ page }) => {
+    await openPage(page, createReadPath(BOB_THREAD, { ssr }));
 
-  await expect(page.getByRole("heading", { name: "Rich content" })).toBeVisible();
-  await expect(page.locator(".post-content :is(script, img)")).toHaveCount(0);
-});
+    await expect(page.getByRole("heading", { name: "Rich content" })).toBeVisible();
+    await expect(page.locator(".post-content :is(script, img)")).toHaveCount(0);
+  });
+}
 
 for (const { name, path } of PAGES) {
   test(`${name} 페이지를 오류 없이 연다`, async ({ page }) => {

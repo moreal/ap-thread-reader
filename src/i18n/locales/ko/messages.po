@@ -14,6 +14,94 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/routes/index.tsx:34
+msgid "Please enter a URL"
+msgstr "URL을 입력해주세요"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:35
+msgid "Please enter a valid HTTP or HTTPS URL"
+msgstr "올바른 HTTP 또는 HTTPS URL을 입력해주세요"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:61
+#: src/routes/read.tsx:100
+#: src/routes/read.tsx:190
+msgid "Thread Reader"
+msgstr "스레드 리더"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:62
+msgid "Read Fediverse threads as a single article"
+msgstr "페디버스 스레드를 하나의 글처럼 읽기"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:73
+msgid "Enter a Mastodon or Fediverse post URL"
+msgstr "Mastodon 또는 Fediverse 포스트 URL을 입력하세요"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:80
+msgid "Read Thread"
+msgstr "스레드 읽기"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:93
+msgid "How to use"
+msgstr "사용 방법"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:95
+msgid "Find a thread on Mastodon or any Fediverse platform"
+msgstr "Mastodon 또는 Fediverse 플랫폼에서 스레드를 찾으세요"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:96
+msgid "Copy the URL of the first post in the thread"
+msgstr "스레드의 첫 번째 포스트 URL을 복사하세요"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:97
+msgid "Paste it above and click \"Read Thread\""
+msgstr "위에 붙여넣고 \"스레드 읽기\"를 클릭하세요"
+
+#. js-lingui-explicit-id
+#: src/routes/index.tsx:100
+msgid "For external apps"
+msgstr "외부 앱용"
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:96
+#: src/routes/read.tsx:186
+msgid "← Back"
+msgstr "← 뒤로"
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:107
+msgid "Loading thread..."
+msgstr "스레드를 불러오는 중..."
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:207
+msgid "Try another URL"
+msgstr "다른 URL 시도"
+
+#. js-lingui-explicit-id
+#: src/routes/read.tsx:219
+msgid "No posts found in thread"
+msgstr "스레드에서 포스트를 찾을 수 없습니다"
+
+#. js-lingui-explicit-id
+#: src/presentation/web/components/ThreadView.tsx:70
+msgid "Fallback"
+msgstr "원문으로 표시"
+
+#. js-lingui-explicit-id
+#: src/presentation/web/components/ContentLanguageSwitcher.tsx:20
+msgid "Content Language"
+msgstr "글 언어"
+
+#. js-lingui-explicit-id
 #: src/components/ThreadView.tsx:53
 #~ msgid "Original"
 #~ msgstr "원본"
@@ -28,89 +116,6 @@ msgstr ""
 #~ msgstr "이 스레드에 {0}개의 포스트"
 
 #. js-lingui-explicit-id
-#: src/routes/read.tsx:52
-#: src/routes/read.tsx:112
-msgid "← Back"
-msgstr "← 뒤로"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:120
+#: src/routes/index.tsx:102
 msgid "Add &ssr=true to get fully rendered HTML"
 msgstr "완전히 렌더링된 HTML을 받으려면 URL에 &ssr=true를 추가하세요 (예: 번역 앱용)."
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:103
-msgid "Copy the URL of the first post in the thread"
-msgstr "스레드의 첫 번째 포스트 URL을 복사하세요"
-
-#: src/routes/index.tsx:72
-msgid "Enter a Mastodon or Fediverse post URL"
-msgstr "Mastodon 또는 Fediverse 포스트 URL을 입력하세요"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:97
-msgid "Find a thread on Mastodon or any Fediverse platform"
-msgstr "Mastodon 또는 Fediverse 플랫폼에서 스레드를 찾으세요"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:117
-msgid "For external apps"
-msgstr "외부 앱용"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:93
-msgid "How to use"
-msgstr "사용 방법"
-
-#. js-lingui-explicit-id
-#: src/routes/read.tsx:66
-msgid "Loading thread..."
-msgstr "스레드를 불러오는 중..."
-
-#. js-lingui-explicit-id
-#: src/routes/read.tsx:138
-msgid "No posts found in thread"
-msgstr "스레드에서 포스트를 찾을 수 없습니다"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:109
-msgid "Paste it above and click \"Read Thread\""
-msgstr "위에 붙여넣고 \"스레드 읽기\"를 클릭하세요"
-
-#: src/routes/index.tsx:34
-msgid "Please enter a URL"
-msgstr "URL을 입력해주세요"
-
-#: src/routes/index.tsx:39
-msgid "Please enter a valid HTTP or HTTPS URL"
-msgstr "올바른 HTTP 또는 HTTPS URL을 입력해주세요"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:57
-msgid "Read Fediverse threads as a single article"
-msgstr "페디버스 스레드를 하나의 글처럼 읽기"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:79
-msgid "Read Thread"
-msgstr "스레드 읽기"
-
-#. js-lingui-explicit-id
-#: src/routes/index.tsx:54
-#: src/routes/read.tsx:57
-#: src/routes/read.tsx:117
-msgid "Thread Reader"
-msgstr "스레드 리더"
-
-#. js-lingui-explicit-id
-#: src/routes/read.tsx:128
-msgid "Try another URL"
-msgstr "다른 URL 시도"
-
-#. js-lingui-explicit-id
-msgid "Content Language"
-msgstr "글 언어"
-
-#. js-lingui-explicit-id
-msgid "Fallback"
-msgstr "원문으로 표시"

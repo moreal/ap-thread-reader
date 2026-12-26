@@ -1,4 +1,4 @@
-import { createStartHandler, defaultStreamHandler } from "@tanstack/react-start/server";
+import { createStartHandler, defaultStreamHandler } from "@tanstack/solid-start/server";
 
 const handler = createStartHandler(defaultStreamHandler);
 

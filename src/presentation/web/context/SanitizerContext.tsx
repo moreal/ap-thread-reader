@@ -1,19 +1,18 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, type ParentProps } from "solid-js";
 import type { SanitizeHtmlFn } from "@/presentation/web/sanitizer";
 import { noopSanitizer } from "@/presentation/web/sanitizer";
 
 const SanitizerContext = createContext<SanitizeHtmlFn>(noopSanitizer);
 
-export interface SanitizerProviderProps {
-  sanitizer: SanitizeHtmlFn;
-  children: ReactNode;
-}
+export type SanitizerProviderProps = ParentProps<{ sanitizer: SanitizeHtmlFn }>;
 
 /**
  * Sanitizer를 Context로 제공합니다.
  */
-export function SanitizerProvider({ sanitizer, children }: SanitizerProviderProps) {
-  return <SanitizerContext.Provider value={sanitizer}>{children}</SanitizerContext.Provider>;
+export function SanitizerProvider(props: SanitizerProviderProps) {
+  return (
+    <SanitizerContext value={(html) => props.sanitizer(html)}>{props.children}</SanitizerContext>
+  );
 }
 
 /**

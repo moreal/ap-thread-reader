@@ -1,10 +1,11 @@
-import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import type { ParentProps } from "solid-js";
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/solid-router";
 import { AppProviders } from "@/presentation/web/context/AppProviders";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
-      { charSet: "utf-8" },
+      { charset: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Thread Reader" },
       {
@@ -17,22 +18,20 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
   }),
-  component: RootComponent,
+  shellComponent: RootDocument,
 });
 
-function RootComponent() {
+function RootDocument(props: ParentProps) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        <a href="#main-content" className="skip-link">
+        <a href="#main-content" class="skip-link">
           Skip to main content
         </a>
-        <AppProviders>
-          <Outlet />
-        </AppProviders>
+        <AppProviders>{props.children}</AppProviders>
         <Scripts />
       </body>
     </html>
