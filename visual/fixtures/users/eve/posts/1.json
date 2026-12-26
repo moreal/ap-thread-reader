@@ -1,0 +1,9 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "type": "Note",
+  "id": "http://localhost:4321/users/eve/posts/1",
+  "attributedTo": "http://localhost:4321/users/eve",
+  "url": "javascript:alert(1)",
+  "published": "2024-02-03T18:01:00Z",
+  "content": "<p>Hello</p>"
+}

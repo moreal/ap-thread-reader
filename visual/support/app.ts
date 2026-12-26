@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 export const ALICE_THREAD = "http://fediverse.test/users/alice/posts/1";
 export const BOB_THREAD = "http://fediverse.test/users/bob/posts/1";
+export const EVE_THREAD = "http://fediverse.test/users/eve/posts/1";
 export const MISSING_THREAD = "http://fediverse.test/users/alice/posts/404";
 
 export const SERVER_FUNCTIONS = "**/_serverFn/**";

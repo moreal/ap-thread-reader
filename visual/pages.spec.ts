@@ -3,6 +3,7 @@ import {
   ALICE_THREAD,
   BOB_THREAD,
   createReadPath,
+  EVE_THREAD,
   expectScreenshot,
   MISSING_THREAD,
   openPage,
@@ -50,6 +51,16 @@ for (const ssr of [false, true]) {
 
     await expect(page.getByRole("heading", { name: "Rich content" })).toBeVisible();
     await expect(page.locator(".post-content :is(script, img)")).toHaveCount(0);
+    expect(
+      await page.evaluate(() => "fixtureScriptRan" in window || "fixtureHandlerRan" in window),
+    ).toBe(false);
+  });
+
+  test(`웹 주소가 아닌 작성자와 글 주소는 링크로 만들지 않는다 (ssr=${ssr})`, async ({ page }) => {
+    await openPage(page, createReadPath(EVE_THREAD, { ssr }));
+
+    await expect(page.locator(".author-name")).toHaveText("Eve");
+    await expect(page.locator(".thread-meta a")).toHaveCount(0);
   });
 }
 
