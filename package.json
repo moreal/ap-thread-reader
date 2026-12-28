@@ -61,7 +61,10 @@
     "vitest": "^4.1.12"
   },
   "resolutions": {
-    "node-gyp/tar": "^8.0.0"
+    "jsdom/parse5": "^8.1.1",
+    "node-gyp/tar": "^8.0.0",
+    "oxfmt/tinypool": "^2.1.2",
+    "tsx/esbuild": "^0.28.1"
   },
   "packageManager": "yarn@4.12.0"
 }
